@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Englishood - Learn English</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #34495e;
+        }
+
+        nav button {
+            padding: 15px;
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        nav button:hover {
+            background: #2c3e50;
+        }
+
+        .container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.1);
+        }
+
+        input {
+            padding: 10px;
+            width: 200px;
+        }
+
+        button.quiz-btn {
+            padding: 10px;
+            margin-top: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Englishood</h1>
+    <p>Learn English, Survive Anywhere</p>
+</header>
+
+<nav>
+    <button onclick="showHome()">Home</button>
+    <button onclick="showVocab()">Vocabulary</button>
+    <button onclick="showExpr()">Expressions</button>
+    <button onclick="showQuiz()">Quiz</button>
+</nav>
+
+<div class="container">
+
+    <div id="content" class="box">
+        Welcome 👋 Click a section to start learning English.
+    </div>
+
+</div>
+
+<script>
+function showHome() {
+    document.getElementById("content").innerHTML =
+    "Welcome to Englishood 🌍<br><br>Learn English step by step and survive anywhere in the world.";
+}
+
+function showVocab() {
+    document.getElementById("content").innerHTML =
+    "<h3>Vocabulary 🧠</h3>" +
+    "Hello = Bonjour<br>" +
+    "Eat = Manger<br>" +
+    "Go = Aller<br>" +
+    "Learn = Apprendre<br>" +
+    "Speak = Parler";
+}
+
+function showExpr() {
+    document.getElementById("content").innerHTML =
+    "<h3>Expressions 💬</h3>" +
+    "What’s up? = Quoi de neuf ?<br>" +
+    "I got you = Je te comprends / je gère<br>" +
+    "No worries = Pas de souci<br>" +
+    "Take care = Prends soin de toi";
+}
+
+function showQuiz() {
+    document.getElementById("content").innerHTML =
+    "<h3>Quiz 📝</h3>" +
+    "What is 'Bonjour' in English?<br><br>" +
+    "<input id='answer' placeholder='Your answer'><br>" +
+    "<button class='quiz-btn' onclick='checkAnswer()'>Check</button>" +
+    "<p id='result'></p>";
+}
+
+function checkAnswer() {
+    let ans = document.getElementById("answer").value.toLowerCase();
+
+    if(ans === "hello") {
+        document.getElementById("result").innerHTML = "✅ Correct!";
+    } else {
+        document.getElementById("result").innerHTML = "❌ Wrong. Answer = Hello";
+    }
+}
+</script>
+
+</body>
+</html>
